@@ -1,0 +1,13 @@
+[package]
+name = "smithy-rs-metrics-cancel-model"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+pin-project-lite = "0.2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt", "time", "sync"] }
+tower = { version = "0.5", features = ["timeout", "util"] }
+futures = "0.3"

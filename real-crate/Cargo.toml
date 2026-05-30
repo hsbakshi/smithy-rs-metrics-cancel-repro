@@ -1,0 +1,30 @@
+[package]
+name = "smithy-rs-metrics-cancel-real"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# This crate exercises the real `aws-smithy-http-server-metrics` crate via
+# `MetricsLayer` end-to-end. It uses the `aws-smithy-http-server-065` feature
+# because `hyper_014::Body` is constructible from user code, whereas the
+# default `hyper::body::Incoming` is not.
+
+[dependencies]
+aws-smithy-http-server-metrics = { version = "0.1", default-features = false, features = ["aws-smithy-http-server-065"] }
+aws-smithy-http-server-065 = { package = "aws-smithy-http-server", version = "0.65" }
+metrique = { version = "0.1", features = ["test-util"] }
+metrique-writer = "0.1"
+
+# The HTTP types used at this feature level
+http-02 = { package = "http", version = "0.2" }
+http-body-04 = { package = "http-body", version = "0.4" }
+hyper-014 = { package = "hyper", version = "0.14", features = ["server"] }
+
+# Tower stack
+tower = { version = "0.4", features = ["timeout", "util", "make"] }
+
+# Runtime / utilities
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread", "time", "sync"] }
+futures = "0.3"
+
+[dev-dependencies]
